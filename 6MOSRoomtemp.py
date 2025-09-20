@@ -36,9 +36,21 @@ mu_FE_RMT = (L / (W * q * V_drainvoltage)) * dISD_dns
 
 valid_RMT = (gate_voltage_RMT > V_T_RMT) & (n_s_RMT > 0) & (mu_eff_RMT > 0) & (mu_FE_RMT > 0)
 
-plt.plot(n_s_RMT[valid_RMT], mu_eff_RMT[valid_RMT], label=r'$\mu_{eff}$ RMT')
-plt.plot(n_s_RMT[valid_RMT], mu_FE_RMT[valid_RMT], '--', label=r'$\mu_{FE}$ RMT')
-plt.xlabel(r'$n_s$ [m$^{-2}$]')
-plt.ylabel(r'$\mu$ [m$^2$/Vs]')
-plt.legend()
-plt.show()
+
+
+#Bereich eingeschränkt da der Bereich komisch ist
+n_s_min = 0.1e13  #0.1* 10^13 m^-2
+n_s_max = 0.3e13  #0.3 * 10^13 m^-2
+
+interval_mask = (n_s_RMT >= n_s_min) & (n_s_RMT <= n_s_max)
+
+combined_mask = valid_RMT & interval_mask
+
+if np.any(combined_mask):
+    idx_max = np.argmax(mu_eff_RMT[combined_mask])
+    mu_eff_max = mu_eff_RMT[combined_mask][idx_max]
+    ns_at_max = n_s_RMT[combined_mask][idx_max]
+
+    print(f"Maximum µ_eff im Intervall [{n_s_min:.1e}, {n_s_max:.1e}] m^-2:")
+    print(f"µ_eff = {mu_eff_max:.3f} m^2/Vs bei ns = {ns_at_max:.2e} m^-2")
+else: print("kein Maximum")
