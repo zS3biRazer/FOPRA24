@@ -30,10 +30,10 @@ for i in range(len(gate_voltage_300K)):
 valid_300K = (gate_voltage_300K > V_T_300K) & (n_s_300K > 0) & (mu_eff_300K > 0) 
 
 plt.figure(figsize=(10, 6)) 
-plt.plot(n_s_300K[valid_300K] / 1e12, mu_eff_300K[valid_300K], label="µ_eff at 300 K") 
+plt.plot(n_s_300K[valid_300K] / 1e12, mu_eff_300K[valid_300K], label="µ_eff bei Raumtemperatur") 
 plt.xlabel("n_s (10^12 cm^-2)") 
 plt.ylabel("µ_eff (cm^2/V·s)") 
-plt.title("Effective Mobility vs. Carrier Density at 300 K") 
+plt.title("Effektive Beweglichkeit vs. Ladungsträgerdichte bei Raumtemperatur") 
 plt.grid(True) 
 plt.legend() 
 plt.show() 

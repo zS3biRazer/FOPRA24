@@ -22,7 +22,6 @@ for file in files:
 
 plt.xlabel(r"$U_{SD}$ [V]")
 plt.ylabel(r"$I_{SD}$ [A]")
-plt.title("Nummer 7")
 plt.legend()
 plt.grid(True)
 plt.tight_layout()
